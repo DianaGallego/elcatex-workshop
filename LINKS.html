@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Links · ELCATEX Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #F4F8FF;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 44px 48px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 40px rgba(13,43,78,.12);
+    border: 1px solid #E0EEFF;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #EAF1FB;
+  }
+  .sap-logo {
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0D2B4E;
+  }
+  .header-text p {
+    font-size: 12px;
+    color: #8098B4;
+    margin-top: 2px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #8098B4;
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: all .2s;
+    border: 1.5px solid transparent;
+  }
+  .link-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(22,115,232,.13);
+  }
+  .link-item.primary {
+    background: linear-gradient(135deg, #1673E8, #00C2FF);
+    color: #fff;
+  }
+  .link-item.primary:hover { filter: brightness(1.06); }
+  .link-item.secondary {
+    background: #F0F7FF;
+    color: #0D2B4E;
+    border-color: #D4E4F7;
+  }
+  .link-item.secondary:hover { background: #E0EEFF; border-color: #1673E8; }
+  .link-item.mural {
+    background: #FFF8F0;
+    color: #C25B00;
+    border-color: #FFE0B2;
+  }
+  .link-item.mural:hover { background: #FFF0DC; border-color: #FF9800; }
+  .link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 17px;
+  }
+  .link-item.primary .link-icon { background: rgba(255,255,255,.2); }
+  .link-item.secondary .link-icon { background: #E0EEFF; }
+  .link-item.mural .link-icon { background: #FFE0B2; }
+  .link-text { flex: 1; }
+  .link-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .link-desc {
+    font-size: 11px;
+    opacity: .7;
+    margin-top: 2px;
+  }
+  .link-arrow {
+    font-size: 14px;
+    opacity: .5;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid #EAF1FB;
+    margin: 20px 0;
+  }
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #B0C4D8;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #EAF1FB;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 34" width="72" height="28" class="sap-logo" aria-label="SAP">
+      <rect width="88" height="34" rx="5" fill="#1873CC"/>
+      <text x="44" y="24" text-anchor="middle" fill="white"
+        font-family="'Arial Black','Arial Bold',Arial,sans-serif"
+        font-size="20" font-weight="900" letter-spacing="2.5">SAP</text>
+    </svg>
+    <div class="header-text">
+      <h1>ELCATEX Workshop</h1>
+      <p>IBP Discovery · Dec 9–10, 2026 · Honduras</p>
+    </div>
+  </div>
+
+  <div class="section-label">Micrositio</div>
+
+  <a href="elcatex-access.html" class="link-item primary">
+    <div class="link-icon">🚀</div>
+    <div class="link-text">
+      <div class="link-title">Open Workshop Guide</div>
+      <div class="link-desc">Página de acceso · Day 1 &amp; Day 2</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <a href="elcatex-workshop.html" class="link-item secondary">
+    <div class="link-icon">📋</div>
+    <div class="link-text">
+      <div class="link-title">Workshop Microsite (directo)</div>
+      <div class="link-desc">Agenda completa con timers y facilitación</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <div class="section-label">Herramientas</div>
+
+  <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="link-item mural">
+    <div class="link-icon">🖌️</div>
+    <div class="link-text">
+      <div class="link-title">MURAL — ELCATEX Workshop Board</div>
+      <div class="link-desc">Design Thinking · Pain Points Matrix</div>
+    </div>
+    <div class="link-arrow">↗</div>
+  </a>
+
+  <hr class="divider">
+
+  <div class="section-label">Joule Studio (proyecto anterior)</div>
+
+  <a href="joule-studio-guide.html" class="link-item secondary">
+    <div class="link-icon">💜</div>
+    <div class="link-text">
+      <div class="link-title">Joule Studio Pre-Work Guide</div>
+      <div class="link-desc">Training SCM LAC · Nov 2026</div>
+    </div>
+    <div class="link-arrow">→</div>
+  </a>
+
+  <div class="footer">
+    C:\Users\I553868\CLAUDE\ · SAP Supply Chain LAC
+  </div>
+
+</div>
+</body>
+</html>

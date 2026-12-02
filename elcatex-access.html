@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELCATEX · SAP IBP Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #F4F8FF;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Animated background */
+  .bg {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0D2B4E 0%, #1673E8 60%, #00C2FF 100%);
+    z-index: 0;
+  }
+
+  .bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: float 8s ease-in-out infinite;
+  }
+  .bg-circle.c1 { width:600px; height:600px; background:#fff; top:-200px; right:-150px; animation-delay:0s; }
+  .bg-circle.c2 { width:400px; height:400px; background:#00C2FF; bottom:-150px; left:-100px; animation-delay:2s; }
+  .bg-circle.c3 { width:250px; height:250px; background:#fff; bottom:100px; right:100px; animation-delay:4s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-20px) scale(1.03); }
+  }
+
+  /* Dot grid overlay */
+  .bg-dots {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.15) 1px, transparent 1px);
+    background-size: 32px 32px;
+    z-index: 1;
+  }
+
+  /* CARD */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255,255,255,0.97);
+    border-radius: 28px;
+    padding: 52px 56px;
+    width: 540px;
+    box-shadow: 0 32px 80px rgba(13,43,78,.35), 0 0 0 1px rgba(255,255,255,.2);
+    text-align: center;
+    backdrop-filter: blur(20px);
+    animation: slideUp .6s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(32px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* LOGO ROW */
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .sap-badge {
+    background: linear-gradient(135deg, #0D2B4E, #1673E8);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+
+  .logo-divider {
+    width: 1px;
+    height: 28px;
+    background: #D4E4F7;
+  }
+
+  .elcatex-badge {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1673E8;
+    letter-spacing: .5px;
+  }
+
+  /* EVENT LABEL */
+  .event-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #E0EEFF;
+    color: #1673E8;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* TITLE */
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0D2B4E;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #4A6080;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* DATE PILLS */
+  .date-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .date-pill {
+    background: #F0F7FF;
+    border: 1.5px solid #D4E4F7;
+    border-radius: 14px;
+    padding: 14px 20px;
+    flex: 1;
+    text-align: center;
+    transition: all .2s;
+    cursor: default;
+  }
+
+  .date-pill:hover {
+    border-color: #1673E8;
+    background: #E8F1FF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(22,115,232,.12);
+  }
+
+  .date-pill .day-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #1673E8;
+    margin-bottom: 5px;
+  }
+
+  .date-pill .day-date {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0D2B4E;
+    margin-bottom: 3px;
+  }
+
+  .date-pill .day-topic {
+    font-size: 11px;
+    color: #8098B4;
+    line-height: 1.4;
+  }
+
+  /* MAIN CTA */
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: linear-gradient(135deg, #1673E8 0%, #00C2FF 100%);
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 17px 28px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    transition: all .25s;
+    box-shadow: 0 8px 24px rgba(22,115,232,.35);
+    letter-spacing: .2px;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(22,115,232,.45);
+    filter: brightness(1.05);
+  }
+
+  .cta-btn svg { flex-shrink:0; }
+
+  /* MURAL LINK */
+  .mural-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #F0F7FF;
+    color: #1673E8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 20px;
+    border-radius: 12px;
+    border: 1.5px solid #D4E4F7;
+    transition: all .2s;
+    margin-bottom: 32px;
+  }
+
+  .mural-link:hover {
+    background: #E0EEFF;
+    border-color: #1673E8;
+    transform: translateY(-1px);
+  }
+
+  /* SPEAKERS */
+  .speakers {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 28px;
+    margin-top: 4px;
+  }
+
+  .spk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .spk-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0D2B4E, #1673E8);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 8px 28px rgba(22,115,232,.22);
+  }
+  .spk-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .spk-info { text-align: center; }
+  .spk-name { font-size: 12px; font-weight: 700; color: #0D2B4E; }
+  .spk-role { font-size: 10px; color: #8098B4; margin-top: 2px; }
+
+  .spk-sep { display: none; }
+
+  /* FOOTER NOTE */
+  .footer-note {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #B0C4D8;
+    letter-spacing: .2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="bg-circle c3"></div>
+</div>
+<div class="bg-dots"></div>
+
+<div class="card">
+
+  <!-- LOGOS -->
+  <div class="logo-row">
+    <img src="sap-logo.png" alt="SAP" height="44" style="border-radius:8px;display:block;">
+    <div class="logo-divider"></div>
+    <img src="elcatex-logo.png" alt="ELCATEX" height="22" style="border-radius:6px;background:#fff;padding:3px 10px;display:block;">
+  </div>
+
+  <!-- LABEL -->
+  <div class="event-label">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <circle cx="5" cy="5" r="4" stroke="#1673E8" stroke-width="1.5"/>
+      <circle cx="5" cy="5" r="2" fill="#1673E8"/>
+    </svg>
+    SAP IBP Discovery Workshop
+  </div>
+
+  <!-- TITLE -->
+  <h1>Integrated Business<br>Planning Workshop</h1>
+  <p class="subtitle">Two-day collaborative session to understand ELCATEX's planning challenges and co-build the path to IBP transformation.</p>
+
+  <!-- DATES -->
+  <div class="date-row">
+    <div class="date-pill">
+      <div class="day-label">Day 1</div>
+      <div class="day-date">Wednesday, Dec 9</div>
+      <div class="day-topic">SAP IBP · PP/DS · TM<br>+ End-to-End Demo</div>
+    </div>
+    <div class="date-pill">
+      <div class="day-label">Day 2</div>
+      <div class="day-date">Thursday, Dec 10</div>
+      <div class="day-topic">Design Thinking<br>Discovery Session</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <a href="elcatex-workshop.html" class="cta-btn">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <path d="M9 2L16 9L9 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 9H16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    Open Workshop Guide
+  </a>
+
+  <!-- SPEAKERS -->
+  <div class="speakers">
+    <div class="spk">
+      <div class="spk-avatar"><img src="juan-diaz.jpg" alt="Juan Díaz" style="transform:scale(1.15);object-position:center 38%;"></div>
+      <div class="spk-info">
+        <div class="spk-name">Juan Díaz</div>
+        <div class="spk-role">SAP Solution Advisor · SCM</div>
+      </div>
+    </div>
+    <div class="spk">
+      <div class="spk-avatar"><img src="diana-gallego.jpg" alt="Diana Gallego" style="transform:scale(1.3);object-position:center 15%;"></div>
+      <div class="spk-info">
+        <div class="spk-name">Diana Gallego</div>
+        <div class="spk-role">SAP Solution Advisor · SCM</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer-note">Honduras · 2026 · SAP Supply Chain LAC</p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELCATEX | SAP IBP Discovery Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F4F8FF;
+  --surface:#FFFFFF;
+  --blue1:#1673E8;
+  --blue2:#0052CC;
+  --blue3:#E0EEFF;
+  --blue4:#F0F7FF;
+  --cyan:#00C2FF;
+  --navy:#0D2B4E;
+  --navy2:#1A3A5C;
+  --text:#0D2B4E;
+  --muted:#4A6080;
+  --dim:#8098B4;
+  --border:#D4E4F7;
+  --sw:280px;
+  --topH:56px;
+  --tabH:48px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* ── TOP BAR ── */
+.top-bar{
+  background:linear-gradient(135deg,#0D2B4E 0%,#1673E8 100%);
+  height:var(--topH);padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  box-shadow:0 2px 20px rgba(13,43,78,.35);
+}
+.top-left{display:flex;align-items:center;gap:16px;}
+.sap-logo{
+  font-size:17px;font-weight:900;letter-spacing:1.5px;
+  background:rgba(255,255,255,.18);
+  border:1.5px solid rgba(255,255,255,.35);
+  color:#fff;padding:4px 12px;border-radius:6px;
+  backdrop-filter:blur(4px);
+}
+.brand-label{font-size:14px;color:rgba(255,255,255,.9);font-weight:500;letter-spacing:.2px;}
+.brand-label strong{color:#fff;font-weight:700;}
+.mural-btn{
+  background:linear-gradient(135deg,#C026D3,#9333EA);
+  color:#fff;border:none;padding:8px 20px;border-radius:24px;
+  font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 14px rgba(192,38,211,.4);
+  transition:all .25s;letter-spacing:.2px;
+}
+.mural-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(192,38,211,.55);}
+
+/* ── DAY TABS ── */
+.day-tabs{
+  position:fixed;top:var(--topH);left:0;right:0;z-index:200;
+  background:var(--surface);
+  border-bottom:1.5px solid var(--border);
+  display:flex;align-items:stretch;padding:0 28px;
+  box-shadow:0 2px 12px rgba(22,115,232,.06);
+  height:var(--tabH);
+}
+.day-tab{
+  display:flex;align-items:center;gap:10px;
+  padding:0 24px;font-size:13px;font-weight:600;
+  color:var(--dim);cursor:pointer;
+  border-bottom:2.5px solid transparent;
+  transition:all .2s;height:100%;
+}
+.day-tab:hover{color:var(--blue1);}
+.day-tab.active{color:var(--blue1);border-bottom-color:var(--blue1);}
+.date-chip{
+  font-size:10px;font-weight:700;letter-spacing:.3px;
+  background:var(--blue3);color:var(--blue1);
+  padding:3px 9px;border-radius:12px;
+}
+.day-tab.active .date-chip{background:var(--blue1);color:#fff;}
+
+/* ── LAYOUT ── */
+.layout{display:flex;margin-top:calc(var(--topH) + var(--tabH));min-height:calc(100vh - var(--topH) - var(--tabH));}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sw);
+  background:linear-gradient(180deg,#C8DEFF 0%,#D8EAFF 100%);
+  position:fixed;top:calc(var(--topH)+var(--tabH));left:0;bottom:0;
+  overflow-y:auto;z-index:100;padding:4px 0;
+  border-right:1px solid #B8D4F8;
+}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-track{background:transparent;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(22,115,232,.2);border-radius:2px;}
+.sb-logo{padding:14px 20px 12px;border-bottom:1px solid rgba(22,115,232,.15);margin-bottom:4px;text-align:center;}
+.sb-logo img{width:148px;height:auto;border-radius:8px;display:inline-block;}
+.sb-head{padding:8px 20px 16px;border-bottom:1px solid rgba(22,115,232,.12);margin-bottom:8px;}
+.sb-head p{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:rgba(13,43,78,.45);font-weight:600;margin-bottom:4px;}
+.sb-head h3{font-size:12px;color:#0D2B4E;font-weight:700;line-height:1.5;}
+.nav-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 20px 10px 16px;cursor:pointer;
+  transition:all .2s;
+  border-left:3px solid transparent;
+  margin:1px 8px 1px 0;border-radius:0 10px 10px 0;
+}
+.nav-item:hover{background:rgba(22,115,232,.1);}
+.nav-item.active{
+  background:rgba(13,148,136,.12);
+  border-left-color:#0D9488;
+}
+.nav-time{font-size:10px;color:rgba(13,43,78,.45);font-weight:600;white-space:nowrap;min-width:58px;padding-top:1px;}
+.nav-label{font-size:12.5px;color:rgba(13,43,78,.75);line-height:1.45;font-weight:500;}
+.nav-item.active .nav-label{color:#0D9488;font-weight:700;}
+.nav-badge{display:inline-block;background:rgba(22,115,232,.15);color:#1673E8;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-top:4px;letter-spacing:.5px;}
+.nav-badge.cyan{background:rgba(0,194,255,.15);color:#0099CC;}
+.nav-badge.green{background:rgba(52,199,89,.15);color:#2E7D32;}
+.nav-spk{font-size:10px;color:rgba(13,43,78,.42);margin-top:3px;display:flex;align-items:center;gap:4px;}
+.nav-spk::before{content:'👤';font-size:9px;}
+.nav-item.active .nav-spk{color:rgba(13,148,136,.7);}
+.nav-divider{border-top:1px solid rgba(255,255,255,.07);margin:8px 16px;}
+.nav-group{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:#1673E8;padding:9px 16px 2px;opacity:.85;border-top:1px solid rgba(22,115,232,.18);margin-top:4px;}
+.nav-item.nav-sub{padding-left:22px;border-left-width:2px;border-left-color:rgba(22,115,232,.25);}
+.nav-badge.demo{background:rgba(22,115,232,.18);color:#1055B6;font-weight:800;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sw);flex:1;padding:32px 36px;}
+.day-panel{display:none;}.day-panel.active{display:block;}
+.section{display:none;}.section.active{display:block;animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SECTION HEADER ── */
+.sec-head{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue1) 100%);
+  border-radius:20px;padding:36px 44px;color:#fff;
+  margin-bottom:28px;position:relative;overflow:hidden;
+}
+.sec-head-deco1{
+  position:absolute;right:-60px;top:-60px;width:240px;height:240px;
+  border-radius:50%;background:rgba(255,255,255,.06);
+}
+.sec-head-deco2{
+  position:absolute;left:-40px;bottom:-80px;width:200px;height:200px;
+  border-radius:50%;background:rgba(0,194,255,.1);
+}
+.sec-head-dots{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.sec-head-content{position:relative;z-index:1;}
+.sec-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--cyan);margin-bottom:10px;}
+.sec-title{font-size:30px;font-weight:800;margin-bottom:10px;line-height:1.2;letter-spacing:-.3px;}
+.sec-sub{font-size:14.5px;color:rgba(255,255,255,.72);max-width:600px;line-height:1.7;font-weight:400;}
+.time-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;padding:6px 16px;
+  font-size:12px;font-weight:600;margin-top:16px;
+}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);border-radius:16px;padding:24px;
+  border:1px solid var(--border);
+  box-shadow:0 4px 24px rgba(22,115,232,.07);
+  margin-bottom:20px;transition:all .2s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(22,115,232,.12);}
+.card-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue1);margin-bottom:12px;}
+.card h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+/* ── PROMPT BOX ── */
+.prompt{
+  background:linear-gradient(135deg,#E8F4FF,#F0F9FF);
+  border-left:4px solid var(--blue1);
+  border-radius:0 16px 16px 0;
+  padding:28px 30px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.prompt::after{
+  content:'?';position:absolute;right:24px;top:50%;transform:translateY(-50%);
+  font-size:80px;font-weight:900;color:rgba(22,115,232,.06);line-height:1;
+}
+.prompt-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue1),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:14px;
+  box-shadow:0 4px 12px rgba(22,115,232,.3);
+}
+.prompt-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--blue1);margin-bottom:10px;}
+.prompt-txt{font-size:20px;font-weight:800;color:var(--navy);line-height:1.45;margin-bottom:8px;letter-spacing:-.2px;}
+.prompt-sub{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── STEPS FLOW ── */
+.steps-wrap{background:var(--surface);border-radius:16px;border:1px solid var(--border);box-shadow:0 4px 24px rgba(22,115,232,.07);margin-bottom:20px;overflow:hidden;}
+.steps-inner{display:grid;grid-template-columns:repeat(4,1fr);position:relative;}
+.steps-inner::before{
+  content:'';position:absolute;top:36px;left:12.5%;right:12.5%;height:2px;
+  background:linear-gradient(90deg,var(--blue3),var(--cyan),var(--blue3));
+  z-index:0;
+}
+.step{padding:24px 18px;border-right:1px solid var(--blue3);transition:background .2s;position:relative;z-index:1;}
+.step:last-child{border-right:none;}
+.step:hover{background:var(--blue4);}
+.step-num{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue1),var(--cyan));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(22,115,232,.35);
+}
+.step-t{font-size:10px;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:5px;}
+.step-h{font-size:13px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.step-d{font-size:12px;color:var(--muted);line-height:1.55;}
+
+/* ── TIMER ── */
+.timer-card{
+  background:var(--surface);border-radius:20px;padding:28px 24px;
+  border:1px solid var(--border);
+  box-shadow:0 4px 24px rgba(22,115,232,.08);
+  text-align:center;margin-bottom:20px;
+}
+.timer-ring-wrap{position:relative;width:120px;height:120px;margin:0 auto 16px;}
+.timer-ring-wrap svg{position:absolute;top:0;left:0;transform:rotate(-90deg);}
+.timer-ring-bg{fill:none;stroke:var(--border);stroke-width:5;}
+.timer-ring-fill{fill:none;stroke:var(--blue1);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s linear;stroke-dasharray:339.29;stroke-dashoffset:0;}
+.timer-ring-fill.warn{stroke:#FF6B35;}
+.timer-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.timer-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);font-weight:600;}
+.timer-disp{font-size:28px;font-weight:800;color:var(--blue1);font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.1;font-family:'Inter',monospace;}
+.timer-disp.warn{color:#FF6B35;}
+.timer-card-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);font-weight:600;margin-bottom:14px;}
+.t-ctrl{display:flex;gap:8px;justify-content:center;}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 20px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Inter',sans-serif;letter-spacing:.1px;}
+.btn-p{background:linear-gradient(135deg,var(--blue1),var(--cyan));color:#fff;box-shadow:0 4px 14px rgba(22,115,232,.3);}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,115,232,.4);}
+.btn-s{background:var(--surface);color:var(--blue1);border:1.5px solid var(--border);}
+.btn-s:hover{background:var(--blue1);color:#fff;border-color:var(--blue1);}
+.btn-lg{font-size:14px;padding:12px 32px;}
+.mural-link{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 20px;border-radius:14px;
+  background:linear-gradient(135deg,var(--navy),var(--blue1));
+  color:#fff;text-decoration:none;font-size:13px;font-weight:700;
+  box-shadow:0 4px 20px rgba(22,115,232,.25);
+  transition:all .25s;margin-top:4px;
+}
+.mural-link:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(22,115,232,.4);}
+
+/* ── AXES LIST ── */
+.axes{list-style:none;}
+.axes li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.axes li:last-child{border-bottom:none;}
+
+/* ── MATRIX ── */
+.mx-card{background:var(--surface);border-radius:16px;padding:28px;border:1px solid var(--border);box-shadow:0 4px 24px rgba(22,115,232,.07);margin-bottom:20px;}
+.mx-title{text-align:center;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:20px;text-transform:uppercase;letter-spacing:1.5px;}
+.mx-outer{position:relative;padding-left:56px;}
+.mx-y-label{position:absolute;left:-34px;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:9px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap;}
+.mx-box{position:relative;width:100%;height:280px;border-left:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);border-radius:0 0 0 4px;}
+.mx-q{position:absolute;top:0;bottom:0;left:50%;}
+.mx-q-tl{position:absolute;top:0;left:0;width:50%;height:50%;background:rgba(22,115,232,.04);}
+.mx-q-tr{position:absolute;top:0;right:0;width:50%;height:50%;background:rgba(0,194,255,.07);}
+.mx-q-bl{position:absolute;bottom:0;left:0;width:50%;height:50%;background:rgba(255,255,255,.0);}
+.mx-q-br{position:absolute;bottom:0;right:0;width:50%;height:50%;background:rgba(22,115,232,.03);}
+.mx-divh{position:absolute;top:50%;left:0;right:0;border-top:1.5px dashed var(--border);}
+.mx-divv{position:absolute;top:0;bottom:0;left:50%;border-left:1.5px dashed var(--border);}
+.mx-qlbl{position:absolute;font-size:10px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;line-height:1.4;}
+.mx-x-label{text-align:center;font-size:9px;font-weight:700;color:var(--navy);margin-top:8px;text-transform:uppercase;letter-spacing:1.5px;}
+
+/* ── AGENDA TABLE ── */
+.ag-tbl{background:var(--surface);border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 24px rgba(22,115,232,.07);margin-bottom:20px;}
+.ag-row{display:flex;align-items:center;gap:16px;padding:13px 24px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.ag-row:last-child{border-bottom:none;}
+.ag-row:hover{background:var(--blue4);}
+.ag-row.cur{background:linear-gradient(90deg,var(--blue3),var(--blue4));border-left:4px solid var(--blue1);}
+.ag-row.lunch-r{background:#F1FFF6;cursor:default;}
+.ag-row.ag-group{background:linear-gradient(90deg,rgba(22,115,232,.07),rgba(22,115,232,.03));cursor:default;border-left:3px solid var(--blue1);}
+.ag-row.ag-sub{padding-left:44px;background:rgba(22,115,232,.025);}
+.ag-row.ag-sub:hover{background:rgba(22,115,232,.07);}
+.ag-dot{width:9px;height:9px;border-radius:50%;background:var(--border);flex-shrink:0;}
+.ag-dot.on{background:var(--blue1);box-shadow:0 0 0 3px var(--blue3);}
+.ag-dot.g{background:#34C759;}
+.ag-time{font-size:12px;font-weight:700;color:var(--blue1);min-width:106px;}
+.ag-name{font-size:13px;color:var(--text);flex:1;font-weight:500;}
+.ag-spk{font-size:11px;color:var(--dim);}
+.ag-demo-badge{display:inline-block;background:rgba(22,115,232,.14);color:#1055B6;font-size:9px;font-weight:800;padding:1px 7px;border-radius:8px;margin-left:8px;letter-spacing:.4px;vertical-align:middle;}
+
+/* ── PROCESS CARDS ── */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.proc-card{
+  background:var(--surface);border-radius:16px;padding:20px;text-align:center;
+  border:1px solid var(--border);
+  box-shadow:0 4px 20px rgba(22,115,232,.06);
+  cursor:pointer;transition:all .25s;
+}
+.proc-card:nth-child(1){border-top:3px solid #1673E8;}
+.proc-card:nth-child(2){border-top:3px solid #2E90FA;}
+.proc-card:nth-child(3){border-top:3px solid #00B4D8;}
+.proc-card:nth-child(4){border-top:3px solid #00C2FF;}
+.proc-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(22,115,232,.16);}
+.proc-icon-wrap{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--blue3),var(--blue4));
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin:0 auto 12px;
+}
+.proc-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.proc-time{font-size:11px;color:var(--dim);}
+
+/* ── GROUP CARDS ── */
+.grp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+.grp{border-radius:12px;padding:16px;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.grp::after{content:'';position:absolute;right:-16px;bottom:-16px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.08);}
+.grp:nth-child(1){background:linear-gradient(135deg,#1673E8,#0A4FAF);}
+.grp:nth-child(2){background:linear-gradient(135deg,#2E90FA,#1260CC);}
+.grp:nth-child(3){background:linear-gradient(135deg,#00B4D8,#007A96);}
+.grp:nth-child(4){background:linear-gradient(135deg,#00C2FF,#0090BF);}
+.grp-n{font-size:26px;font-weight:900;opacity:.3;line-height:1;}
+.grp-lbl{font-size:13px;font-weight:700;}
+.grp-sz{font-size:11px;opacity:.75;margin-top:2px;}
+
+/* ── SPEAKER CARDS ── */
+.spk{
+  background:transparent;
+  border-radius:16px;padding:22px;text-align:center;
+  border:none;
+}
+.spk-av{width:120px;height:120px;border-radius:50%;background:var(--blue3);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;border:none;overflow:hidden;box-shadow:0 6px 22px rgba(22,115,232,.18);}
+.spk-av img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+.spk-name{font-size:14px;font-weight:700;color:#0D2B4E;}
+.spk-role{font-size:11px;color:#8098B4;margin-top:4px;line-height:1.5;}
+
+/* ── CAPABILITY CARDS ── */
+.cap{background:linear-gradient(135deg,var(--navy),var(--blue2));border-radius:14px;padding:20px;color:#fff;position:relative;overflow:hidden;}
+.cap::before{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.05);}
+.cap-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;}
+.cap h4{font-size:14px;font-weight:700;margin-bottom:10px;}
+.cap ul{list-style:none;}
+.cap ul li{font-size:12px;padding:4px 0;color:rgba(255,255,255,.8);display:flex;align-items:flex-start;gap:7px;line-height:1.4;}
+.cap ul li::before{content:'→';color:var(--cyan);flex-shrink:0;font-weight:700;}
+
+/* ── DAY OBJECTIVE ── */
+.day-obj{
+  background:linear-gradient(135deg,#F3EEFF 0%,#F8F5FF 100%);
+  border:1.5px solid #C4B5FD;
+  border-left:5px solid #7C3AED;
+  border-radius:0 16px 16px 0;
+  padding:18px 24px;
+  margin-bottom:24px;
+  display:flex;align-items:flex-start;gap:14px;
+}
+.day-obj-icon{font-size:24px;flex-shrink:0;margin-top:2px;}
+.day-obj-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#7C3AED;margin-bottom:5px;}
+.day-obj-text{font-size:14px;color:#3B0764;font-weight:500;line-height:1.6;}
+
+/* ── SESSION INTRO CALLOUT ── */
+.callout{background:linear-gradient(90deg,var(--blue3),var(--blue4));border-left:4px solid var(--blue1);border-radius:0 14px 14px 0;padding:18px 22px;margin-bottom:20px;}
+.callout .cl-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue1);margin-bottom:6px;}
+.callout h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.callout p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* ── GREEN CALLOUT ── */
+.callout-green{background:#F1FFF6;border-left:4px solid #34C759;border-radius:0 14px 14px 0;padding:18px 22px;margin-bottom:20px;}
+.callout-green .cl-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#2E7D32;margin-bottom:6px;}
+.callout-green p{font-size:13px;color:#1B5E20;line-height:1.6;}
+
+/* ── NAV BUTTONS ── */
+.nav-btns{display:flex;gap:10px;justify-content:space-between;margin-top:8px;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-left">
+    <img src="sap-logo.png" alt="SAP" height="36" style="border-radius:6px;display:block;">
+    <div class="brand-label"><img src="elcatex-logo.png" alt="ELCATEX" height="20" style="border-radius:4px;background:#fff;padding:2px 7px;vertical-align:middle;display:inline-block;"> · IBP Discovery Workshop · Honduras</div>
+  </div>
+  <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="mural-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    Open MURAL
+  </a>
+</div>
+
+<!-- DAY TABS -->
+<div class="day-tabs">
+  <div class="day-tab active" onclick="switchDay(1)" id="tab1">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Day 1 <span class="date-chip">Dec 9, 2026</span>
+  </div>
+  <div class="day-tab" onclick="switchDay(2)" id="tab2">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Day 2 — Design Thinking <span class="date-chip">Dec 10, 2026</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo"><img src="sap-logo.png" alt="SAP"></div>
+  <div id="nav1">
+    <div class="nav-item active" onclick="goSec('d1s0',0,1)"><div class="nav-time">Overview</div><div><div class="nav-label">Day 1 Overview</div><span class="nav-badge cyan">START</span></div></div>
+    <div class="nav-item" onclick="goSec('d1s1',1,1)"><div class="nav-time">9:00–9:30</div><div><div class="nav-label">SAP SCM en la Industria</div><span class="nav-badge">30 MIN</span><div class="nav-spk">Diana Gallego</div></div></div>
+    <div class="nav-group">IBP End-to-End Demo · 9:30–12:00</div>
+    <div class="nav-item nav-sub" onclick="goSec('d1s3',2,1)"><div class="nav-time">Módulo 1</div><div><div class="nav-label">Demand Planning</div><span class="nav-badge demo">DEMO</span><div class="nav-spk">Diana Gallego / Juan Díaz</div></div></div>
+    <div class="nav-item nav-sub" onclick="goSec('d1s3',3,1)"><div class="nav-time">Módulo 2</div><div><div class="nav-label">Inventory Optimization</div><span class="nav-badge demo">DEMO</span><div class="nav-spk">Diana Gallego / Juan Díaz</div></div></div>
+    <div class="nav-item nav-sub" onclick="goSec('d1s3',4,1)"><div class="nav-time">Módulo 3</div><div><div class="nav-label">Supply Planning</div><span class="nav-badge demo">DEMO</span><div class="nav-spk">Diana Gallego / Juan Díaz</div></div></div>
+    <div class="nav-item nav-sub" onclick="goSec('d1s3',5,1)"><div class="nav-time">Módulo 4</div><div><div class="nav-label">S&amp;OP Planning</div><span class="nav-badge demo">DEMO</span><div class="nav-spk">Diana Gallego / Juan Díaz</div></div></div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" style="opacity:.5;cursor:default"><div class="nav-time">12:00–13:30</div><div><div class="nav-label">Lunch Break</div><span class="nav-badge green">BREAK</span></div></div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="goSec('d1s_ppds',6,1)"><div class="nav-time">13:30–14:30</div><div><div class="nav-label">PP/DS Demo</div><span class="nav-badge">60 MIN</span><div class="nav-spk">Juan Díaz</div></div></div>
+    <div class="nav-item" onclick="goSec('d1s_tm',7,1)"><div class="nav-time">14:30–14:45</div><div><div class="nav-label">Transportation Mgmt</div><span class="nav-badge">15 MIN</span><div class="nav-spk">Diana Gallego</div></div></div>
+    <div class="nav-item" onclick="goSec('d1s4',8,1)"><div class="nav-time">14:45–16:30</div><div><div class="nav-label">ELCATEX's Planning Vision</div><span class="nav-badge">1:45 HRS</span><div class="nav-spk">ELCATEX Team</div></div></div>
+  </div>
+  <div id="nav2" style="display:none">
+    <div class="nav-item active" onclick="goSec('d2s0',0,2)"><div class="nav-time">Overview</div><div><div class="nav-label">Day 2 Overview</div><span class="nav-badge cyan">START</span></div></div>
+    <div class="nav-item" onclick="goSec('d2s1',1,2)"><div class="nav-time">9:00–9:30</div><div><div class="nav-label">Objectives &amp; Methodology</div><span class="nav-badge">INTRO</span><div class="nav-spk">Diana · Juan</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s2',2,2)"><div class="nav-time">9:30–10:00</div><div><div class="nav-label">Demand Planning</div><span class="nav-badge">30 MIN</span><div class="nav-spk">Diana · Juan</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s3',3,2)"><div class="nav-time">10:00–10:30</div><div><div class="nav-label">Inventory Planning</div><span class="nav-badge">30 MIN</span><div class="nav-spk">Diana · Juan</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s4',4,2)"><div class="nav-time">10:30–11:00</div><div><div class="nav-label">Response &amp; Supply</div><span class="nav-badge">30 MIN</span><div class="nav-spk">Diana · Juan</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s5',5,2)"><div class="nav-time">11:00–11:30</div><div><div class="nav-label">Sales &amp; Operations</div><span class="nav-badge">30 MIN</span><div class="nav-spk">Diana · Juan</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s6',6,2)"><div class="nav-time">11:30–12:00</div><div><div class="nav-label">Findings Summary</div><span class="nav-badge">30 MIN</span><div class="nav-spk">SAP · ELCATEX</div></div></div>
+    <div class="nav-item" onclick="goSec('d2s7',7,2)"><div class="nav-time">12:00–12:30</div><div><div class="nav-label">Executive Break Room</div><span class="nav-badge">30 MIN</span><div class="nav-spk">SAP · ELCATEX</div></div></div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ═══ DAY 1 ═══ -->
+<div class="day-panel active" id="day1">
+
+  <!-- D1 OVERVIEW -->
+  <div class="section active" id="d1s0">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div>
+      <div class="sec-head-deco1"></div>
+      <div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · Wednesday, December 9, 2026</div>
+        <div class="sec-title">Day 1: SAP IBP Discovery<br>&amp; End-to-End Demo</div>
+        <div class="sec-sub">Full-day session: SAP Supply Chain Industry Vision, IBP End-to-End Demo por módulos (Demand · Inventory · Supply · S&amp;OP), PP/DS Demo, Transportation Management Overview y la Visión de Planeación de ELCATEX.</div>
+        <div class="time-badge">📅 9:00 AM – 4:30 PM · Diana Gallego &amp; Juan Díaz</div>
+      </div>
+    </div>
+    <div class="day-obj">
+      <div class="day-obj-icon">🎯</div>
+      <div>
+        <div class="day-obj-label">Day 1 Objective</div>
+        <div class="day-obj-text">Build a shared understanding of SAP IBP's capabilities and demonstrate how integrated planning can transform ELCATEX's supply chain — from reactive to intelligent and proactive.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Day 1 Agenda</div>
+      <div class="ag-tbl" style="box-shadow:none;margin-bottom:0;border:none;">
+        <div class="ag-row cur" onclick="goSec('d1s1',1,1)"><div class="ag-dot on"></div><div class="ag-time">9:00 – 9:30</div><div class="ag-name">SAP Supply Chain Management Industry Vision</div><div class="ag-spk">Diana Gallego</div></div>
+        <div class="ag-row ag-group"><div class="ag-dot on"></div><div class="ag-time">9:30 – 12:00</div><div class="ag-name" style="font-weight:700;color:var(--blue1)">IBP End-to-End Demo</div><div class="ag-spk">Diana Gallego / Juan Díaz</div></div>
+        <div class="ag-row ag-sub" onclick="goSec('d1s3',2,1)"><div class="ag-dot"></div><div class="ag-time" style="color:#6B8BB5">Módulo 1</div><div class="ag-name">Demand Planning<span class="ag-demo-badge">DEMO</span></div><div class="ag-spk">Diana Gallego / Juan Díaz</div></div>
+        <div class="ag-row ag-sub" onclick="goSec('d1s3',3,1)"><div class="ag-dot"></div><div class="ag-time" style="color:#6B8BB5">Módulo 2</div><div class="ag-name">Inventory Optimization<span class="ag-demo-badge">DEMO</span></div><div class="ag-spk">Diana Gallego / Juan Díaz</div></div>
+        <div class="ag-row ag-sub" onclick="goSec('d1s3',4,1)"><div class="ag-dot"></div><div class="ag-time" style="color:#6B8BB5">Módulo 3</div><div class="ag-name">Supply Planning<span class="ag-demo-badge">DEMO</span></div><div class="ag-spk">Diana Gallego / Juan Díaz</div></div>
+        <div class="ag-row ag-sub" onclick="goSec('d1s3',5,1)"><div class="ag-dot"></div><div class="ag-time" style="color:#6B8BB5">Módulo 4</div><div class="ag-name">S&amp;OP Planning<span class="ag-demo-badge">DEMO</span></div><div class="ag-spk">Diana Gallego / Juan Díaz</div></div>
+        <div class="ag-row lunch-r"><div class="ag-dot g"></div><div class="ag-time" style="color:#2E7D32">12:00 – 1:30</div><div class="ag-name" style="color:#2E7D32;font-weight:600">🍽 Lunch Break</div><div class="ag-spk"></div></div>
+        <div class="ag-row" onclick="goSec('d1s_ppds',6,1)"><div class="ag-dot"></div><div class="ag-time">1:30 – 2:30</div><div class="ag-name">PP/DS Demo — Production Planning &amp; Detailed Scheduling</div><div class="ag-spk">Juan Díaz</div></div>
+        <div class="ag-row" onclick="goSec('d1s_tm',7,1)"><div class="ag-dot"></div><div class="ag-time">2:30 – 2:45</div><div class="ag-name">Transportation Management Overview</div><div class="ag-spk">Diana Gallego</div></div>
+        <div class="ag-row" onclick="goSec('d1s4',8,1)"><div class="ag-dot"></div><div class="ag-time">2:45 – 4:30</div><div class="ag-name">ELCATEX's Planning Vision</div><div class="ag-spk">ELCATEX Team</div></div>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="spk"><div class="spk-av"><img src="diana-gallego.jpg" alt="Diana Gallego" style="transform:scale(1.3);object-position:center 15%;"></div><div class="spk-name">Diana Gallego</div><div class="spk-role">SAP Solution Advisor<br>Supply Chain Management</div></div>
+      <div class="spk"><div class="spk-av"><img src="juan-diaz.jpg" alt="Juan Díaz" style="object-position:center 25%;"></div><div class="spk-name">Juan Díaz</div><div class="spk-role">SAP Solution Advisor<br>Supply Chain Management</div></div>
+      <div class="spk"><div class="spk-av" style="background:#fff;box-shadow:0 4px 18px rgba(22,115,232,.15);"><img src="elcatex-logo.png" alt="ELCATEX" style="width:82%;height:82%;object-fit:contain;object-position:center;"></div><div class="spk-name">ELCATEX Team</div><div class="spk-role">Planning &amp; Supply Chain<br>Leadership</div></div>
+    </div>
+    <div style="text-align:center;padding-top:4px"><button class="btn btn-p btn-lg" onclick="goSec('d1s1',1,1)">Start Day 1 →</button></div>
+  </div>
+
+  <!-- D1 S1: SCM VISION -->
+  <div class="section" id="d1s1">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 9:00 – 9:30 · Diana Gallego</div>
+        <div class="sec-title">SAP Supply Chain Management<br>and its Vision for the Industry</div>
+        <div class="sec-sub">Opening session: SAP's perspective on the future of supply chain — intelligence, resilience, and sustainability at the core.</div>
+        <div class="time-badge">⏱ 30 minutes</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">Session Goal</div><h3>Set the Strategic Context</h3><p>Establish a shared understanding of how SAP sees the future of Supply Chain Management and where ELCATEX fits — creating the "why change" narrative before the product introduction.</p></div>
+      <div class="card"><div class="card-label">Key Topics</div><ul class="axes"><li>📌 Supply chain disruptions and the new reality</li><li>📌 From reactive to intelligent, integrated planning</li><li>📌 SAP's end-to-end SCM portfolio overview</li><li>📌 Industry trends in textile &amp; manufacturing</li><li>📌 Where IBP fits in the digital supply chain</li></ul></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s0',0,1)">← Day 1 Overview</button><button class="btn btn-p" onclick="goSec('d1s3',2,1)">Next: IBP Demo →</button></div>
+  </div>
+
+  <!-- D1 S2: IBP INTRO -->
+  <div class="section" id="d1s2">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 9:30 – 10:30 · Diana Gallego</div>
+        <div class="sec-title">Introduction to SAP IBP</div>
+        <div class="sec-sub">Digitalize strategic, tactical, and operational planning — understanding what SAP IBP is, its modules, and how it transforms the integrated planning process.</div>
+        <div class="time-badge">⏱ 60 minutes</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">Session Goal</div><h3>Build IBP Fluency</h3><p>Ensure all ELCATEX participants leave with a clear understanding of SAP IBP's architecture, the four planning pillars, and the integration model with S/4HANA — the foundation for the demo and discovery sessions.</p></div>
+      <div class="card"><div class="card-label">Key Topics</div><ul class="axes"><li>📌 IBP architecture: cloud-native, real-time</li><li>📌 The 4 pillars: Demand · Inventory · Response · S&amp;OP</li><li>📌 Native integration with SAP S/4HANA</li><li>📌 IBP vs. traditional planning tools</li><li>📌 What "integrated" means in practice</li></ul></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s1',1,1)">← SCM Vision</button><button class="btn btn-p" onclick="goSec('d1s_ppds',3,1)">Next: PP/DS →</button></div>
+  </div>
+
+  <!-- D1 S_PPDS: PP/DS -->
+  <div class="section" id="d1s_ppds">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 1:30 – 2:30 PM · Juan Díaz</div>
+        <div class="sec-title">Production Planning &amp;<br>Detailed Scheduling (PP/DS)</div>
+        <div class="sec-sub">60-minute live demo of SAP PP/DS — the solution for finite capacity planning and production sequencing, tightly integrated with IBP Response &amp; Supply.</div>
+        <div class="time-badge">⏱ 60 minutes · Live Demo</div>
+      </div>
+    </div>
+    <div class="timer-card" style="max-width:320px;margin:0 auto 24px">
+      <div class="timer-card-label">Time remaining</div>
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring_ppds" cx="60" cy="60" r="54"/></svg>
+        <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t_ppds">60:00</div></div>
+      </div>
+      <div class="t-ctrl">
+        <button class="btn btn-p" onclick="startT('t_ppds','ring_ppds',60)">▶ Start</button>
+        <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+        <button class="btn btn-s" onclick="resetT('t_ppds','ring_ppds',60)">↺ Reset</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">What is PP/DS?</div><h3>Finite Capacity Planning</h3><p style="margin-bottom:10px">SAP PP/DS (Production Planning &amp; Detailed Scheduling) handles the operational layer of manufacturing — making sure production orders are feasible against real capacity constraints.</p><ul class="axes"><li>📌 Works within S/4HANA — no separate system</li><li>📌 Finite scheduling: respects machine and labor capacity</li><li>📌 Sequencing heuristics for optimal production order</li><li>📌 Tight integration with IBP Response &amp; Supply</li></ul></div>
+      <div class="card"><div class="card-label">How it connects to IBP</div><h3>IBP Plans, PP/DS Executes</h3><p style="margin-bottom:10px">IBP creates the supply plan at a tactical horizon (weeks/months). PP/DS takes those planned orders and schedules them at the operational level (days/hours) with full capacity visibility.</p><ul class="axes"><li>📌 IBP → supply plan → PP/DS → production schedule</li><li>📌 Capacity alerts feed back into IBP</li><li>📌 Real-time exception management</li><li>📌 Relevant for ELCATEX's manufacturing operations</li></ul></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s3',5,1)">← IBP Demo</button><button class="btn btn-p" onclick="goSec('d1s_tm',7,1)">Next: Transportation Mgmt →</button></div>
+  </div>
+
+  <!-- D1 S_TM: TRANSPORTATION MANAGEMENT -->
+  <div class="section" id="d1s_tm">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 2:30 – 2:45 PM · Diana Gallego</div>
+        <div class="sec-title">Advanced Transportation<br>Planning / SAP TM</div>
+        <div class="sec-sub">A 15-minute overview of SAP Transportation Management — the solution for freight planning, carrier optimization, and end-to-end logistics execution integrated with the supply chain.</div>
+        <div class="time-badge">⏱ 15 minutes</div>
+      </div>
+    </div>
+    <div class="timer-card" style="max-width:320px;margin:0 auto 24px">
+      <div class="timer-card-label">Time remaining</div>
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring_tm" cx="60" cy="60" r="54"/></svg>
+        <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t_tm">15:00</div></div>
+      </div>
+      <div class="t-ctrl">
+        <button class="btn btn-p" onclick="startT('t_tm','ring_tm',15)">▶ Start</button>
+        <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+        <button class="btn btn-s" onclick="resetT('t_tm','ring_tm',15)">↺ Reset</button>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">What is SAP TM?</div><h3>End-to-End Freight Management</h3><p style="margin-bottom:10px">SAP Transportation Management covers the full freight lifecycle — from planning and tendering to execution and settlement — integrated natively with S/4HANA.</p><ul class="axes"><li>📌 Freight order management &amp; carrier selection</li><li>📌 Route optimization &amp; load planning</li><li>📌 Dock &amp; yard scheduling</li><li>📌 Freight cost management &amp; settlement</li></ul></div>
+      <div class="card"><div class="card-label">How it connects to IBP</div><h3>From Supply Plan to Shipment</h3><p style="margin-bottom:10px">SAP TM closes the loop between the IBP supply plan and physical logistics execution — ensuring planned movements translate into optimized shipments.</p><ul class="axes"><li>📌 IBP supply plan → TM freight orders</li><li>📌 Delivery reliability feeds back into IBP</li><li>📌 Visibility across inbound &amp; outbound flows</li><li>📌 Key for ELCATEX's distribution network</li></ul></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s_ppds',6,1)">← PP/DS Demo</button><button class="btn btn-p" onclick="goSec('d1s4',8,1)">Next: ELCATEX Vision →</button></div>
+  </div>
+
+  <!-- D1 S3: DEMO -->
+  <div class="section" id="d1s3">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 9:30 AM – 12:00 PM · Diana Gallego · Juan Díaz</div>
+        <div class="sec-title">IBP End-to-End Demo</div>
+        <div class="sec-sub">Live navigation through SAP IBP — cada módulo presentado por Diana Gallego y demostrado en sistema por Juan Díaz. ELCATEX ve cada proceso en acción.</div>
+        <div class="time-badge">⏱ 2.5 hours · Live System Demo</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">Demo Flow · Diana Gallego / Juan Díaz</div><ul class="axes" style="margin-top:4px"><li>🖥 Módulo 1 — Demand Planning · statistical forecast + collaboration</li><li>🖥 Módulo 2 — Inventory Optimization · multi-echelon optimization</li><li>🖥 Módulo 3 — Supply Planning · supply run, heuristics</li><li>🖥 Módulo 4 — S&amp;OP Planning · executive cockpit, scenario simulation</li><li>🖥 S/4HANA integration — live data flow</li></ul></div>
+      <div class="card"><div class="card-label">Facilitator Note</div><h3>Capture Reactions</h3><p>As the demo runs, note which capabilities generate the most questions or excitement from the ELCATEX team. These are strong signals for Day 2's discovery session and the roadmap conversation.</p></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s1',1,1)">← SCM Vision</button><button class="btn btn-p" onclick="goSec('d1s_ppds',6,1)">Next: PP/DS Demo →</button></div>
+  </div>
+
+  <!-- D1 S4: ELCATEX VISION -->
+  <div class="section" id="d1s4">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 1 · 2:45 – 4:30 PM · ELCATEX Team</div>
+        <div class="sec-title">ELCATEX's Vision for<br>the Planning Model</div>
+        <div class="sec-sub">ELCATEX shares their own perspective on where they want to go with integrated planning — aspirations, constraints, and the future state they envision.</div>
+        <div class="time-badge">⏱ 2 hours · ELCATEX-led session</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">SAP Facilitator Role</div><h3>Listen and Capture in MURAL</h3><p>As ELCATEX presents their vision, actively capture their aspirations in the "Improvement Vision" section of MURAL. This pre-loads Day 2's workshop — participants will see their own voice reflected in the board before the Design Thinking session begins.</p></div>
+      <div class="card"><div class="card-label">Signals to Capture</div><ul class="axes"><li>📌 Future-state planning capabilities desired</li><li>📌 KPIs and targets they care about most</li><li>📌 Systems and data sources they reference</li><li>📌 Organizational constraints mentioned</li><li>📌 Any Anaplan references or comparisons</li></ul></div>
+    </div>
+    <div class="callout-green">
+      <div class="cl-label">Day 1 Close — Prep for Tomorrow</div>
+      <p>End Day 1 by briefly previewing Day 2's Design Thinking session. Set expectations: participants should come ready to share their top 2–3 pain points per planning area. Tomorrow belongs to their voice.</p>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d1s3',3,1)">← IBP Demo</button><button class="btn btn-p" onclick="switchDay(2)">Go to Day 2 →</button></div>
+  </div>
+
+</div><!-- /day1 -->
+
+<!-- ═══ DAY 2 ═══ -->
+<div class="day-panel" id="day2">
+
+  <!-- D2 OVERVIEW -->
+  <div class="section active" id="d2s0">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 2 · Thursday, December 10, 2026</div>
+        <div class="sec-title">Session #2: Understanding ELCATEX's<br>Integrated Business Planning Process</div>
+        <div class="sec-sub">Collaborative Design Thinking session to map pain points and improvement opportunities across all four planning processes. ELCATEX's voice drives the conversation.</div>
+        <div class="time-badge">📅 9:00 AM – 12:30 PM · Diana Gallego &amp; Juan Díaz</div>
+      </div>
+    </div>
+    <div class="day-obj">
+      <div class="day-obj-icon">🎯</div>
+      <div>
+        <div class="day-obj-label">Day 2 Objective</div>
+        <div class="day-obj-text">Co-discover ELCATEX's planning pain points and opportunities through structured Design Thinking — and define together the path toward an SAP IBP transformation roadmap.</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">Working Methodology</div><h3>Design Thinking · MURAL</h3><p style="margin-bottom:16px">We will explore ELCATEX's current planning process using design thinking: listen first, prioritize together, then build a shared improvement vision — anchored in their real pain points.</p><a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="btn btn-p" style="display:inline-block;text-decoration:none;">Open MURAL →</a></div>
+      <div class="card"><div class="card-label">How We Work</div><h3>Collaborative Discovery</h3><p style="margin-bottom:10px">All participants contribute simultaneously using MURAL. Each process area gets a dedicated section for pain points, clustering, and prioritization.</p><ul style="padding-left:16px;font-size:13px;color:var(--muted);line-height:2.1"><li>Open input — everyone participates</li><li>Dot voting to surface top priorities</li><li>Real-time synthesis on shared board</li></ul></div>
+    </div>
+    <div class="card"><div class="card-label">Day 2 Agenda</div>
+      <div class="ag-tbl" style="box-shadow:none;margin-bottom:0;border:none;">
+        <div class="ag-row cur" onclick="goSec('d2s1',1,2)"><div class="ag-dot on"></div><div class="ag-time">9:00–9:30</div><div class="ag-name">Session Objectives and Working Methodology (Design Thinking / MURAL)</div><div class="ag-spk">Diana / Juan</div></div>
+        <div class="ag-row" onclick="goSec('d2s2',2,2)"><div class="ag-dot"></div><div class="ag-time">9:30–10:00</div><div class="ag-name">Opportunity Analysis — Demand Planning Process</div><div class="ag-spk">Diana / Juan</div></div>
+        <div class="ag-row" onclick="goSec('d2s3',3,2)"><div class="ag-dot"></div><div class="ag-time">10:00–10:30</div><div class="ag-name">Opportunity Analysis — Inventory Planning Process</div><div class="ag-spk">Diana / Juan</div></div>
+        <div class="ag-row" onclick="goSec('d2s4',4,2)"><div class="ag-dot"></div><div class="ag-time">10:30–11:00</div><div class="ag-name">Opportunity Analysis — Response &amp; Supply Planning</div><div class="ag-spk">Diana / Juan</div></div>
+        <div class="ag-row" onclick="goSec('d2s5',5,2)"><div class="ag-dot"></div><div class="ag-time">11:00–11:30</div><div class="ag-name">Opportunity Analysis — Sales &amp; Operations Planning</div><div class="ag-spk">Diana / Juan</div></div>
+        <div class="ag-row" onclick="goSec('d2s6',6,2)"><div class="ag-dot"></div><div class="ag-time">11:30–12:00</div><div class="ag-name">Findings Summary — Consolidation &amp; Pain Point Prioritization</div><div class="ag-spk">SAP · ELCATEX</div></div>
+        <div class="ag-row" onclick="goSec('d2s7',7,2)"><div class="ag-dot"></div><div class="ag-time">12:00–12:30</div><div class="ag-name">Executive Break Room — Leadership Discussion &amp; Next Steps</div><div class="ag-spk">SAP · ELCATEX</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-label">The 4 Processes We Will Explore</div>
+      <div class="proc-grid">
+        <div class="proc-card" onclick="goSec('d2s2',2,2)"><div class="proc-icon-wrap">📊</div><div class="proc-name">Demand Planning</div><div class="proc-time">9:30 – 10:00</div></div>
+        <div class="proc-card" onclick="goSec('d2s3',3,2)"><div class="proc-icon-wrap">📦</div><div class="proc-name">Inventory Planning</div><div class="proc-time">10:00 – 10:30</div></div>
+        <div class="proc-card" onclick="goSec('d2s4',4,2)"><div class="proc-icon-wrap">⚙️</div><div class="proc-name">Response &amp; Supply</div><div class="proc-time">10:30 – 11:00</div></div>
+        <div class="proc-card" onclick="goSec('d2s5',5,2)"><div class="proc-icon-wrap">🎯</div><div class="proc-name">Sales &amp; Operations</div><div class="proc-time">11:00 – 11:30</div></div>
+      </div>
+    </div>
+    <div style="text-align:center"><button class="btn btn-p btn-lg" onclick="goSec('d2s1',1,2)">Start Day 2 →</button></div>
+  </div>
+
+  <!-- D2 S1: OBJECTIVES -->
+  <div class="section" id="d2s1">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Day 2 · 9:00 – 9:30</div>
+        <div class="sec-title">Session Objectives &amp;<br>Working Methodology</div>
+        <div class="sec-sub">Introduce the Design Thinking approach, set up the MURAL workspace, and align on how the next 3 hours will run.</div>
+        <div class="time-badge">⏱ 30 minutes</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-label">Facilitator Opening Message</div><h3>Set the Tone</h3><p style="margin-bottom:10px">"Today is not about SAP — it's about <strong>your</strong> process. We want to understand what makes your planning hard today, where the gaps are, and how you imagine the future. Your voice drives this session."</p><p>"There are no wrong answers. The more specific and honest you are, the more valuable today's output will be — for you and for us."</p></div>
+      <div class="card"><div class="card-label">Setup Checklist</div><ul class="axes"><li>✅ MURAL open on projector screen</li><li>✅ All participants can access MURAL on device</li><li>✅ Process sections visible in MURAL board</li><li>✅ Room set up for open participation</li></ul></div>
+    </div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d2s0',0,2)">← Day 2 Overview</button><button class="btn btn-p" onclick="goSec('d2s2',2,2)">Start: Demand Planning →</button></div>
+  </div>
+
+  <!-- PROCESS SECTIONS (2–5) share same layout -->
+
+  <!-- D2 S2: DEMAND -->
+  <div class="section" id="d2s2">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Process 1 of 4 · 9:30 – 10:00</div>
+        <div class="sec-title">Demand Planning Process</div>
+        <div class="sec-sub">Demand forecasting, collaboration with commercial teams, demand variability alerts, integration of market signals.</div>
+        <div class="time-badge">⏱ 30 minutes </div>
+      </div>
+    </div>
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="prompt">
+          <div class="prompt-icon">📊</div>
+          <div class="prompt-lbl">Trigger Question</div>
+          <div class="prompt-txt">"What keeps you up at night about your Demand Planning process today?"</div>
+          <div class="prompt-sub">Write 2–3 pain points in MURAL. Be specific: what happens, when does it happen, what is the impact?</div>
+        </div>
+        <div class="steps-wrap"><div class="steps-inner">
+          <div class="step"><div class="step-num">1</div><div class="step-t">Min 0–3</div><div class="step-h">Context</div><div class="step-d">Facilitator frames the process. Who's involved? What systems does ELCATEX use?</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-t">Min 3–13</div><div class="step-h">Pain Storm</div><div class="step-d">Everyone writes stickies in MURAL simultaneously. No filters.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-t">Min 13–23</div><div class="step-h">Cluster &amp; Vote</div><div class="step-d">Cluster stickies by affinity. 3 dot votes per person.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-t">Min 23–30</div><div class="step-h">Matrix + Share</div><div class="step-d">Top pains placed on matrix. Open sharing — who wants to highlight their #1?</div></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="timer-card">
+          <div class="timer-card-label">Block time remaining</div>
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring1" cx="60" cy="60" r="54"/></svg>
+            <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t1">30:00</div></div>
+          </div>
+          <div class="t-ctrl">
+            <button class="btn btn-p" onclick="startT('t1','ring1',30)">▶ Start</button>
+            <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+            <button class="btn btn-s" onclick="resetT('t1','ring1',30)">↺ Reset</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-label">Exploration Axes</div><ul class="axes"><li>📌 Forecast quality and reliability</li><li>📌 Collaboration with commercial / sales teams</li><li>📌 Current tools and systems</li><li>📌 Process cadence and frequency</li><li>📌 Visibility into demand signals</li></ul></div>
+        <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="mural-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          MURAL — Demand Planning Section
+        </a>
+      </div>
+    </div>
+    <div class="mx-card" id="mx1"></div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d2s1',1,2)">← Objectives</button><button class="btn btn-p" onclick="goSec('d2s3',3,2)">Inventory Planning →</button></div>
+  </div>
+
+  <!-- D2 S3: INVENTORY -->
+  <div class="section" id="d2s3">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Process 2 of 4 · 10:00 – 10:30</div>
+        <div class="sec-title">Inventory Planning Process</div>
+        <div class="sec-sub">Safety stock policies, inventory target levels, replenishment, balancing cost and service level.</div>
+        <div class="time-badge">⏱ 30 minutes </div>
+      </div>
+    </div>
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="prompt">
+          <div class="prompt-icon">📦</div>
+          <div class="prompt-lbl">Trigger Question</div>
+          <div class="prompt-txt">"What is the biggest challenge you face today in your Inventory Planning process?"</div>
+          <div class="prompt-sub">Think about: excess stock, stockouts, outdated policies, data quality, multi-location visibility.</div>
+        </div>
+        <div class="steps-wrap"><div class="steps-inner">
+          <div class="step"><div class="step-num">1</div><div class="step-t">Min 0–3</div><div class="step-h">Context</div><div class="step-d">How does ELCATEX manage inventory levels today? What systems are in use?</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-t">Min 3–13</div><div class="step-h">Pain Storm</div><div class="step-d">Individual stickies in MURAL. Everyone at the same time.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-t">Min 13–23</div><div class="step-h">Cluster &amp; Vote</div><div class="step-d">Cluster by theme. 3 dot votes per person.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-t">Min 23–30</div><div class="step-h">Matrix + Share</div><div class="step-d">Place on matrix. Open floor — participants share top pain (30 sec).</div></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="timer-card">
+          <div class="timer-card-label">Block time remaining</div>
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring2" cx="60" cy="60" r="54"/></svg>
+            <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t2">30:00</div></div>
+          </div>
+          <div class="t-ctrl">
+            <button class="btn btn-p" onclick="startT('t2','ring2',30)">▶ Start</button>
+            <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+            <button class="btn btn-s" onclick="resetT('t2','ring2',30)">↺ Reset</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-label">Exploration Axes</div><ul class="axes"><li>📌 Real-time inventory visibility</li><li>📌 Stockouts vs. excess inventory</li><li>📌 Safety stock policies</li><li>📌 Multi-location / multi-tier planning</li><li>📌 Integration with production and procurement</li></ul></div>
+        <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="mural-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          MURAL — Inventory Planning Section
+        </a>
+      </div>
+    </div>
+    <div class="mx-card" id="mx2"></div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d2s2',2,2)">← Demand Planning</button><button class="btn btn-p" onclick="goSec('d2s4',4,2)">Response &amp; Supply →</button></div>
+  </div>
+
+  <!-- D2 S4: RESPONSE & SUPPLY -->
+  <div class="section" id="d2s4">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Process 3 of 4 · 10:30 – 11:00</div>
+        <div class="sec-title">Response &amp; Supply Planning</div>
+        <div class="sec-sub">Production planning, capacity management, manufacturing orders, response to demand signals, and supply constraints.</div>
+        <div class="time-badge">⏱ 30 minutes </div>
+      </div>
+    </div>
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="prompt">
+          <div class="prompt-icon">⚙️</div>
+          <div class="prompt-lbl">Trigger Question</div>
+          <div class="prompt-txt">"Where does the flow break down between what demand asks for and what operations can deliver?"</div>
+          <div class="prompt-sub">Think about: capacity, lead times, supplier visibility, plan vs. execution gaps.</div>
+        </div>
+        <div class="steps-wrap"><div class="steps-inner">
+          <div class="step"><div class="step-num">1</div><div class="step-t">Min 0–3</div><div class="step-h">Context</div><div class="step-d">How does demand connect to production and supply at ELCATEX today?</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-t">Min 3–13</div><div class="step-h">Pain Storm</div><div class="step-d">Stickies in MURAL. What friction exists in execution?</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-t">Min 13–23</div><div class="step-h">Cluster &amp; Vote</div><div class="step-d">Cluster by root cause. Vote on the most critical ones.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-t">Min 23–30</div><div class="step-h">Matrix + Share</div><div class="step-d">Place on matrix. Participants share key insight (30 sec).</div></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="timer-card">
+          <div class="timer-card-label">Block time remaining</div>
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring3" cx="60" cy="60" r="54"/></svg>
+            <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t3">30:00</div></div>
+          </div>
+          <div class="t-ctrl">
+            <button class="btn btn-p" onclick="startT('t3','ring3',30)">▶ Start</button>
+            <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+            <button class="btn btn-s" onclick="resetT('t3','ring3',30)">↺ Reset</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-label">Exploration Axes</div><ul class="axes"><li>📌 Production capacity visibility</li><li>📌 Supplier lead times and reliability</li><li>📌 Response to urgent demand changes</li><li>📌 Tactical plan vs. execution alignment</li><li>📌 Constraint and bottleneck management</li></ul></div>
+        <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="mural-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          MURAL — Response &amp; Supply Section
+        </a>
+      </div>
+    </div>
+    <div class="mx-card" id="mx3"></div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d2s3',3,2)">← Inventory Planning</button><button class="btn btn-p" onclick="goSec('d2s5',5,2)">S&amp;OP →</button></div>
+  </div>
+
+  <!-- D2 S5: S&OP -->
+  <div class="section" id="d2s5">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Process 4 of 4 · 11:00 – 11:30</div>
+        <div class="sec-title">Sales &amp; Operations Planning (S&amp;OP)</div>
+        <div class="sec-sub">Alignment between finance, commercial, and operations. Executive review of the integrated plan, scenario analysis, and strategic decision-making.</div>
+        <div class="time-badge">⏱ 30 minutes </div>
+      </div>
+    </div>
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="prompt">
+          <div class="prompt-icon">🎯</div>
+          <div class="prompt-lbl">Trigger Question</div>
+          <div class="prompt-txt">"What prevents ELCATEX's S&amp;OP from being the true engine of business decisions?"</div>
+          <div class="prompt-sub">Think about: cross-functional alignment, data quality, cadence, executive participation.</div>
+        </div>
+        <div class="steps-wrap"><div class="steps-inner">
+          <div class="step"><div class="step-num">1</div><div class="step-t">Min 0–3</div><div class="step-h">Context</div><div class="step-d">How does the S&amp;OP cycle work today? Who attends? How often?</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-t">Min 3–13</div><div class="step-h">Pain Storm</div><div class="step-d">Stickies in MURAL. Where does alignment break down?</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-t">Min 13–23</div><div class="step-h">Cluster &amp; Vote</div><div class="step-d">3 dot votes go to the most strategically critical pains.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-t">Min 23–30</div><div class="step-h">Matrix + Share</div><div class="step-d">Last block — spokespeople also share their ideal future state.</div></div>
+        </div></div>
+      </div>
+      <div>
+        <div class="timer-card">
+          <div class="timer-card-label">Block time remaining</div>
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring4" cx="60" cy="60" r="54"/></svg>
+            <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t4">30:00</div></div>
+          </div>
+          <div class="t-ctrl">
+            <button class="btn btn-p" onclick="startT('t4','ring4',30)">▶ Start</button>
+            <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+            <button class="btn btn-s" onclick="resetT('t4','ring4',30)">↺ Reset</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-label">Exploration Axes</div><ul class="axes"><li>📌 Financial alignment with the operational plan</li><li>📌 Data quality in the executive review meeting</li><li>📌 Scenario analysis and what-if simulation</li><li>📌 End-to-end plan visibility</li><li>📌 Speed of response to market changes</li></ul></div>
+        <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="mural-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          MURAL — S&amp;OP Section
+        </a>
+      </div>
+    </div>
+    <div class="mx-card" id="mx4"></div>
+    <div class="nav-btns"><button class="btn btn-s" onclick="goSec('d2s4',4,2)">← Response &amp; Supply</button><button class="btn btn-p" onclick="goSec('d2s6',6,2)">Findings Summary →</button></div>
+  </div>
+
+  <!-- D2 S6: FINDINGS SUMMARY -->
+  <div class="section" id="d2s6">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Closing · 11:30 AM – 12:00 PM · SAP &amp; ELCATEX</div>
+        <div class="sec-title">Findings Summary</div>
+        <div class="sec-sub">Consolidation of findings from all four process areas. Identify patterns, prioritize pain points, and align on the top opportunities across the planning cycle.</div>
+        <div class="time-badge">⏱ 30 minutes</div>
+      </div>
+    </div>
+    <div class="timer-card" style="max-width:360px;margin:0 auto 24px">
+      <div class="timer-card-label">Time remaining</div>
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring5" cx="60" cy="60" r="54"/></svg>
+        <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t5">30:00</div></div>
+      </div>
+      <div class="t-ctrl">
+        <button class="btn btn-p" onclick="startT('t5','ring5',30)">▶ Start</button>
+        <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+        <button class="btn btn-s" onclick="resetT('t5','ring5',30)">↺ Reset</button>
+      </div>
+    </div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="card"><div class="card-label">Step 1 · Min 0–15</div><h3>Consolidate Findings</h3><p style="margin-bottom:10px">Review the consolidated matrix across all 4 process areas. Identify recurring themes and cross-cutting pain points.</p><ul style="padding-left:16px;font-size:13px;color:var(--muted);line-height:2.1"><li>Review pain points matrix by process</li><li>Group pains by cross-cutting category</li><li>Highlight quick wins vs. strategic gaps</li></ul></div>
+      <div class="card"><div class="card-label">Step 2 · Min 15–30</div><h3>Prioritization Vote</h3><p style="margin-bottom:10px">Facilitate a dot-voting round on MURAL to identify ELCATEX's top 3 planning priorities as a team.</p><ul style="padding-left:16px;font-size:13px;color:var(--muted);line-height:2.1"><li>Each participant gets 3 votes</li><li>Vote on the top pain points across all processes</li><li>Reveal final ranking — capture on MURAL</li></ul></div>
+    </div>
+    <div class="g4" style="margin-bottom:24px">
+      <div class="cap"><div class="cap-lbl">IBP for Demand</div><h4>Demand Planning</h4><ul><li>Statistical forecast + ML</li><li>Collaborative demand sensing</li><li>Native S/4HANA integration</li></ul></div>
+      <div class="cap"><div class="cap-lbl">IBP for Inventory</div><h4>Inventory Planning</h4><ul><li>Multi-echelon optimization</li><li>Dynamic stock policies</li><li>Scenario simulation</li></ul></div>
+      <div class="cap"><div class="cap-lbl">IBP for Response</div><h4>Response &amp; Supply</h4><ul><li>Integrated supply planning</li><li>Heuristics &amp; optimization</li><li>Supply control tower</li></ul></div>
+      <div class="cap"><div class="cap-lbl">IBP for S&amp;OP</div><h4>S&amp;OP Executive</h4><ul><li>Executive S&amp;OP cockpit</li><li>Integrated financial simulation</li><li>Alignment with SAP FP&amp;A</li></ul></div>
+    </div>
+    <div class="nav-btns" style="margin-top:20px"><button class="btn btn-s" onclick="goSec('d2s5',5,2)">← S&amp;OP</button><button class="btn btn-p" onclick="goSec('d2s7',7,2)">Executive Break Room →</button></div>
+  </div>
+
+  <!-- D2 S7: EXECUTIVE BREAK ROOM -->
+  <div class="section" id="d2s7">
+    <div class="sec-head">
+      <div class="sec-head-dots"></div><div class="sec-head-deco1"></div><div class="sec-head-deco2"></div>
+      <div class="sec-head-content">
+        <div class="sec-tag">Closing · 12:00 PM – 12:30 PM · SAP &amp; ELCATEX Leadership</div>
+        <div class="sec-title">Executive Break Room</div>
+        <div class="sec-sub">Closed-door leadership conversation to review findings, align on strategic priorities, and define concrete next steps toward the IBP transformation roadmap.</div>
+        <div class="time-badge">⏱ 30 minutes</div>
+      </div>
+    </div>
+    <div class="timer-card" style="max-width:360px;margin:0 auto 24px">
+      <div class="timer-card-label">Time remaining</div>
+      <div class="timer-ring-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120"><circle class="timer-ring-bg" cx="60" cy="60" r="54"/><circle class="timer-ring-fill" id="ring6" cx="60" cy="60" r="54"/></svg>
+        <div class="timer-inner"><div class="timer-lbl">TIME</div><div class="timer-disp" id="t6">30:00</div></div>
+      </div>
+      <div class="t-ctrl">
+        <button class="btn btn-p" onclick="startT('t6','ring6',30)">▶ Start</button>
+        <button class="btn btn-s" onclick="pauseT()">⏸ Pause</button>
+        <button class="btn btn-s" onclick="resetT('t6','ring6',30)">↺ Reset</button>
+      </div>
+    </div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="card"><div class="card-label">Discussion 1 · Min 0–15</div><h3>Strategic Alignment</h3><p style="margin-bottom:10px">Share the prioritized findings with ELCATEX's leadership team. Connect pain points to business impact and strategic goals.</p><ul style="padding-left:16px;font-size:13px;color:var(--muted);line-height:2.1"><li>Present top 3 team priorities</li><li>Link each pain point to business KPIs</li><li>Validate leadership perspective vs. operational findings</li></ul></div>
+      <div class="card"><div class="card-label">Discussion 2 · Min 15–30</div><h3>Potential Roadmap &amp; Next Steps</h3><p style="margin-bottom:10px">Co-build a high-level IBP transformation roadmap and agree on concrete next steps with the leadership team.</p><ul style="padding-left:16px;font-size:13px;color:var(--muted);line-height:2.1"><li>Map priorities → IBP capabilities</li><li>Define implementation horizon (Phase 1, 2, 3)</li><li>Agree on next meeting / discovery session</li></ul></div>
+    </div>
+    <div style="text-align:center;padding:28px;background:var(--surface);border-radius:16px;border:1px solid var(--border);box-shadow:0 4px 24px rgba(22,115,232,.07)">
+      <p style="font-size:11px;color:var(--dim);margin-bottom:16px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700">View full workshop synthesis</p>
+      <a href="https://app.mural.co/t/sap10/r/1630515447261?folderUuid=e4905e25-bbbb-47ec-8d29-d06168704330" target="_blank" class="btn btn-p btn-lg" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Open Full MURAL Board
+      </a>
+    </div>
+    <div class="nav-btns" style="margin-top:20px"><button class="btn btn-s" onclick="goSec('d2s6',6,2)">← Findings Summary</button><button class="btn btn-s" onclick="goSec('d2s0',0,2)">↺ Day 2 Start</button></div>
+  </div>
+
+</div><!-- /day2 -->
+</main>
+</div>
+
+<script>
+// Build matrices
+function buildMx(id){
+  document.getElementById(id).innerHTML=`
+    <div class="mx-title">Prioritization Matrix · Business Impact vs. Feasibility of Solution</div>
+    <div class="mx-outer">
+      <div class="mx-y-label">BUSINESS IMPACT ↑</div>
+      <div class="mx-box">
+        <div class="mx-q-tl"></div>
+        <div class="mx-q-tr"></div>
+        <div class="mx-q-bl"></div>
+        <div class="mx-q-br"></div>
+        <div class="mx-divh"></div>
+        <div class="mx-divv"></div>
+        <div class="mx-qlbl" style="top:12px;left:12px;color:#b0c4de">Hard to solve<br>High impact</div>
+        <div class="mx-qlbl" style="top:12px;right:12px;color:#1673E8;text-align:right">⭐ Strategic<br>Quick Wins</div>
+        <div class="mx-qlbl" style="bottom:12px;left:12px;color:#c8d8e8">Low<br>priority</div>
+        <div class="mx-qlbl" style="bottom:12px;right:12px;color:#8098B4;text-align:right">Operational<br>efficiency</div>
+      </div>
+      <div class="mx-x-label">FEASIBILITY OF SOLUTION →</div>
+    </div>`;
+}
+['mx1','mx2','mx3','mx4'].forEach(buildMx);
+
+// Day tab switching
+function switchDay(d){
+  document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('day'+d).classList.add('active');
+  document.getElementById('tab'+d).classList.add('active');
+  document.getElementById('nav1').style.display=d===1?'block':'none';
+  document.getElementById('nav2').style.display=d===2?'block':'none';
+  const p=d===1?'d1':'d2';
+  document.querySelectorAll('#day'+d+' .section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(p+'s0').classList.add('active');
+  document.querySelectorAll('#nav'+d+' .nav-item').forEach(n=>n.classList.remove('active'));
+  const items=document.querySelectorAll('#nav'+d+' .nav-item');
+  if(items[0]) items[0].classList.add('active');
+  window.scrollTo(0,0);
+  if(tInt){clearInterval(tInt);tInt=null;}
+}
+
+// Section nav
+function goSec(secId,navIdx,day){
+  document.querySelectorAll('#day'+day+' .section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  document.querySelectorAll('#nav'+day+' .nav-item').forEach(n=>n.classList.remove('active'));
+  const items=document.querySelectorAll('#nav'+day+' .nav-item');
+  if(items[navIdx]) items[navIdx].classList.add('active');
+  window.scrollTo(0,0);
+  if(tInt){clearInterval(tInt);tInt=null;}
+}
+
+// Timer with ring
+let tInt=null,tSec=0,tTotal=0;
+const CIRC=2*Math.PI*54; // 339.29
+
+function startT(dispId,ringId,min){
+  if(tInt) clearInterval(tInt);
+  const el=document.getElementById(dispId);
+  const ring=document.getElementById(ringId);
+  const cur=el.textContent,parts=cur.split(':');
+  const full=String(min).padStart(2,'0')+':00';
+  tSec=(parts.length===2&&cur!==full)?parseInt(parts[0])*60+parseInt(parts[1]):min*60;
+  tTotal=min*60;
+  tInt=setInterval(()=>{
+    if(tSec<=0){
+      clearInterval(tInt);
+      el.textContent='00:00';el.classList.add('warn');
+      ring.classList.add('warn');ring.style.strokeDashoffset=CIRC;return;
+    }
+    tSec--;
+    el.textContent=String(Math.floor(tSec/60)).padStart(2,'0')+':'+String(tSec%60).padStart(2,'0');
+    const pct=tSec/tTotal;
+    ring.style.strokeDashoffset=CIRC*(1-pct);
+    if(tSec<=300){el.classList.add('warn');ring.classList.add('warn');}
+    else{el.classList.remove('warn');ring.classList.remove('warn');}
+  },1000);
+}
+function pauseT(){if(tInt){clearInterval(tInt);tInt=null;}}
+function resetT(dispId,ringId,min){
+  if(tInt){clearInterval(tInt);tInt=null;}
+  tSec=min*60;tTotal=min*60;
+  const el=document.getElementById(dispId);
+  el.textContent=String(min).padStart(2,'0')+':00';
+  el.classList.remove('warn');
+  const ring=document.getElementById(ringId);
+  ring.classList.remove('warn');
+  ring.style.strokeDashoffset=0;
+}
+// Init all rings
+document.querySelectorAll('.timer-ring-fill').forEach(r=>{r.style.strokeDasharray=CIRC;r.style.strokeDashoffset=0;});
+</script>
+</body>
+</html>
